@@ -1,0 +1,15 @@
+using UnityEngine;
+
+public class CameraFollow : MonoBehaviour
+{
+    public float followSpeed = 2f;
+    public Transform target;
+
+    // Update is called once per frame
+    void Update()
+    {
+        //la caméra va suivre la position du joueur dans la scène. 
+        Vector3 newPos = new Vector3(target.position.x, target.position.y, -10f);
+        transform.position = Vector3.Slerp(transform.position, newPos, followSpeed*Time.deltaTime);
+    }
+}
